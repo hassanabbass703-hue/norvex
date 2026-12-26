@@ -1,0 +1,48 @@
+{
+  "name": "novex-erp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.9"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/build-web.mjs",
+    "migrate": "node --env-file-if-exists=.env dist/server/src/migrate.js",
+    "seed": "node --env-file-if-exists=.env dist/server/src/seed.js",
+    "start": "node --env-file-if-exists=.env dist/server/src/main.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint server/src web/src tests scripts",
+    "openapi": "node --env-file-if-exists=.env dist/server/src/openapi.js",
+    "test": "vitest run",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "argon2": "^0.45.3",
+    "decimal.js": "^10.6.0",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "pg": "^8.23.1",
+    "pino": "^10.4.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.63.0",
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.20.8",
+    "@types/pg": "^8.23.1",
+    "@types/supertest": "^7.2.1",
+    "autocannon": "^9.0.0",
+    "chart.js": "^4.6.4",
+    "esbuild": "^0.28.2",
+    "eslint": "^9.39.5",
+    "globals": "^17.15.1",
+    "lucide-static": "^1.96.0",
+    "supertest": "^7.3.2",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,62 @@
+import i_layout_dashboard from 'lucide-static/icons/layout-dashboard.svg';
+import i_chart_column from 'lucide-static/icons/chart-column.svg';
+import i_users from 'lucide-static/icons/users.svg';
+import i_file_text from 'lucide-static/icons/file-text.svg';
+import i_shopping_cart from 'lucide-static/icons/shopping-cart.svg';
+import i_truck from 'lucide-static/icons/truck.svg';
+import i_receipt from 'lucide-static/icons/receipt.svg';
+import i_undo_2 from 'lucide-static/icons/undo-2.svg';
+import i_building_2 from 'lucide-static/icons/building-2.svg';
+import i_clipboard_list from 'lucide-static/icons/clipboard-list.svg';
+import i_clipboard_check from 'lucide-static/icons/clipboard-check.svg';
+import i_package_check from 'lucide-static/icons/package-check.svg';
+import i_file_input from 'lucide-static/icons/file-input.svg';
+import i_package from 'lucide-static/icons/package.svg';
+import i_boxes from 'lucide-static/icons/boxes.svg';
+import i_arrow_left_right from 'lucide-static/icons/arrow-left-right.svg';
+import i_history from 'lucide-static/icons/history.svg';
+import i_wallet from 'lucide-static/icons/wallet.svg';
+import i_credit_card from 'lucide-static/icons/credit-card.svg';
+import i_book_open from 'lucide-static/icons/book-open.svg';
+import i_list_tree from 'lucide-static/icons/list-tree.svg';
+import i_landmark from 'lucide-static/icons/landmark.svg';
+import i_user_cog from 'lucide-static/icons/user-cog.svg';
+import i_scroll_text from 'lucide-static/icons/scroll-text.svg';
+import i_settings from 'lucide-static/icons/settings.svg';
+import i_palette from 'lucide-static/icons/palette.svg';
+import i_menu from 'lucide-static/icons/menu.svg';
+import i_search from 'lucide-static/icons/search.svg';
+import i_sun from 'lucide-static/icons/sun.svg';
+import i_moon from 'lucide-static/icons/moon.svg';
+import i_log_out from 'lucide-static/icons/log-out.svg';
+import i_plus from 'lucide-static/icons/plus.svg';
+import i_trending_up from 'lucide-static/icons/trending-up.svg';
+import i_trending_down from 'lucide-static/icons/trending-down.svg';
+import i_banknote from 'lucide-static/icons/banknote.svg';
+import i_hand_coins from 'lucide-static/icons/hand-coins.svg';
+import i_clock from 'lucide-static/icons/clock.svg';
+import i_triangle_alert from 'lucide-static/icons/triangle-alert.svg';
+import i_circle_check from 'lucide-static/icons/circle-check.svg';
+import i_info from 'lucide-static/icons/info.svg';
+import i_x from 'lucide-static/icons/x.svg';
+import i_chevron_up from 'lucide-static/icons/chevron-up.svg';
+import i_chevron_down from 'lucide-static/icons/chevron-down.svg';
+import i_columns_3 from 'lucide-static/icons/columns-3.svg';
+import i_download from 'lucide-static/icons/download.svg';
+import i_sliders_horizontal from 'lucide-static/icons/sliders-horizontal.svg';
+import i_grip_vertical from 'lucide-static/icons/grip-vertical.svg';
+import i_inbox from 'lucide-static/icons/inbox.svg';
+import i_sparkles from 'lucide-static/icons/sparkles.svg';
+import i_eye from 'lucide-static/icons/eye.svg';
+import i_eye_off from 'lucide-static/icons/eye-off.svg';
+import i_maximize_2 from 'lucide-static/icons/maximize-2.svg';
+
+const ICONS = { 'layout-dashboard': i_layout_dashboard, 'chart-column': i_chart_column, 'users': i_users, 'file-text': i_file_text, 'shopping-cart': i_shopping_cart, 'truck': i_truck, 'receipt': i_receipt, 'undo-2': i_undo_2, 'building-2': i_building_2, 'clipboard-list': i_clipboard_list, 'clipboard-check': i_clipboard_check, 'package-check': i_package_check, 'file-input': i_file_input, 'package': i_package, 'boxes': i_boxes, 'arrow-left-right': i_arrow_left_right, 'history': i_history, 'wallet': i_wallet, 'credit-card': i_credit_card, 'book-open': i_book_open, 'list-tree': i_list_tree, 'landmark': i_landmark, 'user-cog': i_user_cog, 'scroll-text': i_scroll_text, 'settings': i_settings, 'palette': i_palette, 'menu': i_menu, 'search': i_search, 'sun': i_sun, 'moon': i_moon, 'log-out': i_log_out, 'plus': i_plus, 'trending-up': i_trending_up, 'trending-down': i_trending_down, 'banknote': i_banknote, 'hand-coins': i_hand_coins, 'clock': i_clock, 'triangle-alert': i_triangle_alert, 'circle-check': i_circle_check, 'info': i_info, 'x': i_x, 'chevron-up': i_chevron_up, 'chevron-down': i_chevron_down, 'columns-3': i_columns_3, 'download': i_download, 'sliders-horizontal': i_sliders_horizontal, 'grip-vertical': i_grip_vertical, 'inbox': i_inbox, 'sparkles': i_sparkles, 'eye': i_eye, 'eye-off': i_eye_off, 'maximize-2': i_maximize_2, };
+
+const parser = new DOMParser();
+/** Icons are static files bundled at build time (Lucide, ISC licence). */
+export function icon(name, size = 18) {
+  const svg = parser.parseFromString((ICONS[name] || ICONS.info).replace(/<!--[\s\S]*?-->/g, '').trim(), 'image/svg+xml').documentElement;
+  svg.setAttribute('width', size); svg.setAttribute('height', size); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('class', 'icon');
+  return document.importNode(svg, true);
+}

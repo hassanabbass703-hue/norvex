@@ -1,0 +1,18 @@
+# Local trial only: plain HTTP on 127.0.0.1. For production see docs/nginx.conf.
+services:
+  db:
+    image: postgres:16
+    environment: { POSTGRES_PASSWORD: local-superuser }
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./scripts/setup-db.sql:/docker-entrypoint-initdb.d/setup.sql:ro
+    healthcheck: { test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres"], interval: 5s, retries: 20 }
+  app:
+    build: .
+    depends_on: { db: { condition: service_healthy } }
+    environment:
+      DATABASE_URL: postgresql://novex_app:novex_app@db:5432/novex
+      MIGRATION_DATABASE_URL: postgresql://novex_owner:novex_owner@db:5432/novex
+      NODE_ENV: development
+    ports: ["127.0.0.1:3000:3000"]
+volumes: { pgdata: {} }
